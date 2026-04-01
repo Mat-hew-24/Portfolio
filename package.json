@@ -15,6 +15,7 @@
     "format": "oxfmt src/"
   },
   "dependencies": {
+    "@vueuse/head": "^2.0.0",
     "gsap": "^3.14.2",
     "pinia": "^3.0.4",
     "vue": "beta",

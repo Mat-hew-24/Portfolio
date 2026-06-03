@@ -1,1 +1,223 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --color-retro-bg: #f5f0e8;
+  --color-retro-ink: #1a1208;
+  --color-retro-accent: #f0c830;
+  --color-retro-border: #1a1208;
+  --color-retro-muted: #6b5b3e;
+  --font-slab: "Playfair Display", serif;
+  --font-typewriter: "Special Elite", monospace;
+  --ease-stamp: steps(4, end);
+}
+
+:root {
+  --bg: #f5f0e8;
+  --ink: #1a1208;
+  --accent: #f0c830;
+  --border: #1a1208;
+  --muted: #6b5b3e;
+  --font-slab: "Playfair Display", serif;
+  --font-typewriter: "Special Elite", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-retro-bg text-retro-ink antialiased;
+    font-family: var(--font-typewriter);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  .retro-page {
+    @apply relative min-h-screen bg-retro-bg text-retro-ink;
+    border: 4px solid var(--ink);
+  }
+
+  .retro-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  .retro-heading {
+    font-family: var(--font-slab);
+    @apply uppercase tracking-wide text-retro-ink;
+  }
+
+  .retro-label {
+    font-family: var(--font-typewriter);
+    @apply text-sm uppercase tracking-wider text-retro-ink md:text-base;
+  }
+
+  .retro-body {
+    font-family: var(--font-typewriter);
+    @apply text-lg leading-snug text-retro-ink normal-case md:text-xl;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .retro-muted {
+    @apply text-sm text-retro-muted normal-case md:text-base;
+    font-family: var(--font-typewriter);
+  }
+
+  .retro-card {
+    @apply border-2 border-retro-ink bg-retro-bg;
+    border-radius: 0;
+  }
+
+  .retro-btn {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-retro-ink bg-retro-accent px-5 py-2 text-base uppercase text-retro-ink md:text-lg;
+    font-family: var(--font-typewriter);
+    border-radius: 0;
+    transition:
+      background-color 0.2s var(--ease-stamp),
+      color 0.2s var(--ease-stamp),
+      border-color 0.2s var(--ease-stamp);
+  }
+
+  .retro-btn:hover {
+    @apply bg-retro-ink text-retro-bg;
+  }
+
+  .retro-price-cell {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center border-2 border-retro-ink bg-retro-accent text-retro-ink;
+    font-family: var(--font-typewriter);
+    border-radius: 0;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .retro-nav-cell {
+    @apply flex flex-1 items-center justify-center border-r-2 border-retro-ink py-2 text-center text-sm uppercase md:text-base;
+    font-family: var(--font-typewriter);
+    border-radius: 0;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+
+  .retro-nav-cell:last-child {
+    @apply border-r-0;
+  }
+
+  .retro-nav-cell:hover:not(.retro-nav-cell--active) {
+    @apply bg-retro-ink text-retro-bg;
+  }
+
+  .retro-nav-cell--active {
+    @apply bg-retro-accent text-retro-ink;
+  }
+
+  .retro-project-card {
+    @apply relative flex flex-col bg-retro-bg p-3 md:p-4;
+    border-radius: 0;
+    transition: background-color 120ms ease;
+  }
+
+  .retro-project-card .retro-heading,
+  .retro-project-card .retro-body,
+  .retro-project-card .retro-stack-label {
+    transition: color 120ms ease;
+  }
+
+  .retro-project-card:hover {
+    @apply bg-retro-ink;
+  }
+
+  .retro-project-card:hover .retro-heading,
+  .retro-project-card:hover .retro-body {
+    @apply text-retro-bg;
+  }
+
+  .retro-project-card:hover .retro-stack-label {
+    @apply text-retro-bg/70;
+  }
+
+  .retro-project-card:hover .retro-price-cell {
+    @apply bg-retro-bg text-retro-ink;
+  }
+
+  .retro-input {
+    @apply w-full border-2 border-retro-ink bg-retro-bg px-3 py-2 text-base text-retro-ink outline-none normal-case md:text-lg;
+    font-family: var(--font-typewriter);
+    border-radius: 0;
+  }
+
+  .retro-input:focus {
+    @apply bg-retro-accent/30;
+  }
+
+  .retro-stack-label {
+    font-family: var(--font-typewriter);
+    @apply text-sm uppercase tracking-wide text-retro-muted md:text-base;
+  }
+
+  .retro-columns {
+    column-gap: 1.25rem;
+    column-rule: 2px solid var(--ink);
+  }
+
+  .hero-left-col {
+    container-type: inline-size;
+    container-name: hero;
+  }
+
+  .hero-left-col::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  .hero-coffee {
+    float: right;
+    width: 80px;
+    height: 100px;
+    margin: 0 0 1rem 1.25rem;
+    shape-margin: 0.5rem;
+  }
+
+  .retro-hero-headline {
+    font-family: var(--font-slab);
+    @apply uppercase text-retro-ink;
+    font-size: clamp(2rem, 8cqi, 4.75rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-bio {
+    text-align: justify;
+  }
+
+  @container hero (max-width: 420px) {
+    .retro-hero-headline {
+      font-size: clamp(1.75rem, 9cqi, 2.75rem);
+    }
+
+    .hero-coffee {
+      width: 64px;
+      height: 80px;
+      margin-left: 1rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .retro-columns {
+      columns: 2;
+    }
+  }
+}

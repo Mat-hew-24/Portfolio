@@ -3,8 +3,7 @@ import Portfolio from "./components/Portfolio.vue";
 </script>
 
 <template>
-  <main>
-    <title>Portfolio</title>
+  <div class="retro-page">
     <Portfolio />
-  </main>
+  </div>
 </template>

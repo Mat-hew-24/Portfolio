@@ -149,7 +149,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="relative z-10 mx-auto max-w-6xl px-3 py-3 md:px-4 md:py-4">
+  <div class="relative z-10 mx-auto max-w-[800px] px-3 py-3 md:px-4 md:py-4">
     <!-- Site title -->
     <header class="mb-2 border-b-2 border-retro-ink pb-2 text-center">
       <h1 class="retro-heading text-4xl leading-none md:text-6xl">Abhinav Mathew</h1>
@@ -431,7 +431,11 @@ onUnmounted(() => {
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </button>
-          <p v-if="status" class="retro-label text-sm" :class="status === 'Message sent!' ? 'text-green-800' : 'text-red-800'">
+          <p
+            v-if="status"
+            class="retro-label text-sm"
+            :class="status === 'Message sent!' ? 'text-green-800' : 'text-red-800'"
+          >
             {{ status }}
           </p>
         </div>

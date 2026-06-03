@@ -2,9 +2,10 @@
 @import "tailwindcss";
 
 @theme {
-  --color-retro-bg: #f5f0e8;
+  --color-retro-bg: #f2ebe0;
   --color-retro-ink: #1a1208;
-  --color-retro-accent: #f0c830;
+  --color-retro-accent: #8b5e3c;
+  --color-retro-accent-light: #c49a6c;
   --color-retro-border: #1a1208;
   --color-retro-muted: #6b5b3e;
   --font-slab: "Playfair Display", serif;
@@ -13,9 +14,10 @@
 }
 
 :root {
-  --bg: #f5f0e8;
+  --bg: #f2ebe0;
   --ink: #1a1208;
-  --accent: #f0c830;
+  --accent: #8b5e3c;
+  --accent-light: #c49a6c;
   --border: #1a1208;
   --muted: #6b5b3e;
   --font-slab: "Playfair Display", serif;
@@ -33,7 +35,7 @@
   }
 
   ::selection {
-    background: var(--accent);
+    background: var(--accent-light);
     color: var(--ink);
   }
 }
@@ -83,7 +85,7 @@
   }
 
   .retro-btn {
-    @apply inline-flex items-center justify-center gap-2 border-2 border-retro-ink bg-retro-accent px-5 py-2 text-base uppercase text-retro-ink md:text-lg;
+    @apply inline-flex items-center justify-center gap-2 border-2 border-retro-ink bg-retro-accent px-5 py-2 text-base uppercase text-retro-bg md:text-lg;
     font-family: var(--font-typewriter);
     border-radius: 0;
     transition:
@@ -97,17 +99,21 @@
   }
 
   .retro-price-cell {
-    @apply flex h-12 w-12 shrink-0 items-center justify-center border-2 border-retro-ink bg-retro-accent text-retro-ink;
+    @apply flex h-12 w-12 shrink-0 items-center justify-center border-2 border-retro-ink bg-retro-accent text-retro-bg;
     font-family: var(--font-typewriter);
     border-radius: 0;
-    transition: background-color 120ms ease, color 120ms ease;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
   }
 
   .retro-nav-cell {
     @apply flex flex-1 items-center justify-center border-r-2 border-retro-ink py-2 text-center text-sm uppercase md:text-base;
     font-family: var(--font-typewriter);
     border-radius: 0;
-    transition: background-color 120ms ease, color 120ms ease;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
   }
 
   .retro-nav-cell:last-child {
@@ -119,7 +125,7 @@
   }
 
   .retro-nav-cell--active {
-    @apply bg-retro-accent text-retro-ink;
+    @apply bg-retro-accent text-retro-bg;
   }
 
   .retro-project-card {
@@ -148,7 +154,8 @@
   }
 
   .retro-project-card:hover .retro-price-cell {
-    @apply bg-retro-bg text-retro-ink;
+    background-color: var(--accent-light);
+    color: var(--ink);
   }
 
   .retro-input {
@@ -158,7 +165,7 @@
   }
 
   .retro-input:focus {
-    @apply bg-retro-accent/30;
+    background-color: color-mix(in srgb, var(--accent-light) 20%, var(--bg));
   }
 
   .retro-stack-label {

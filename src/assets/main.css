@@ -25,10 +25,6 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     @apply bg-retro-bg text-retro-ink antialiased;
     font-family: var(--font-typewriter);
@@ -120,12 +116,31 @@
     @apply border-r-0;
   }
 
-  .retro-nav-cell:hover:not(.retro-nav-cell--active) {
+  .retro-nav-cell:is(:hover, :focus-visible):not(.retro-nav-cell--active) {
     @apply bg-retro-ink text-retro-bg;
   }
 
   .retro-nav-cell--active {
     @apply bg-retro-accent text-retro-bg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .retro-price-cell svg,
+    .retro-nav-cell span {
+      transition: transform 140ms ease-out;
+    }
+
+    .retro-price-cell:is(:hover, :focus-visible) svg {
+      transform: translateX(3px);
+    }
+
+    .retro-nav-cell:is(:hover, :focus-visible) span {
+      transform: translateY(-1px);
+    }
+
+    .retro-nav-cell:active span {
+      transform: translateY(1px);
+    }
   }
 
   .retro-project-card {
@@ -226,5 +241,11 @@
     .retro-columns {
       columns: 2;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-page * {
+    transition: none;
   }
 }

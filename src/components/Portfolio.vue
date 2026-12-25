@@ -1,7 +1,10 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
+import { usePortfolioMotion } from "../composables/usePortfolioMotion.js";
 import HeroCoffee from "./HeroCoffee.vue";
 import emailjs from "@emailjs/browser";
+
+defineOptions({ name: "PortfolioPage" });
 
 const projects = [
   {
@@ -72,6 +75,8 @@ const navItems = [
   { id: "contact", label: "CONTACT" },
 ];
 
+const page = ref(null);
+const scrollTo = usePortfolioMotion(page);
 const activeNav = ref("home");
 const contactForm = ref({ name: "", email: "", message: "" });
 const status = ref("");
@@ -80,7 +85,7 @@ const sending = ref(false);
 function scrollToSection(id) {
   const el = document.getElementById(id);
   if (el) {
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollTo(el);
     activeNav.value = id;
   }
 }
@@ -149,7 +154,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="relative z-10 mx-auto max-w-[800px] px-3 py-3 md:px-4 md:py-4">
+  <div ref="page" class="relative z-10 mx-auto max-w-[800px] px-3 py-3 md:px-4 md:py-4">
     <!-- Site title -->
     <header class="mb-2 border-b-2 border-retro-ink pb-2 text-center">
       <h1 class="retro-heading text-4xl leading-none md:text-6xl">Abhinav Mathew</h1>
@@ -168,7 +173,7 @@ onUnmounted(() => {
             :class="{ 'retro-nav-cell--active': activeNav === item.id }"
             @click="handleNavClick(item.id)"
           >
-            {{ item.label }}
+            <span>{{ item.label }}</span>
           </button>
         </li>
       </ul>
